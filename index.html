@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>СтильВкуса — Рецепты с фото</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-wrapper">
+      <div class="logo">
+        <a id="logoHomeLink">
+          <img class="logo-img" src="images/лого.png" alt="Лого">
+          <span class="logo-text">СтильВкуса</span>
+        </a>
+      </div>
+      <div class="nav-links">
+        <a data-page="home" class="active">Главная</a>
+        <a data-page="catalog">Каталог</a>
+        <a data-page="travel">Путешествуй и пробуй</a>
+        <a data-page="about">О нас</a>
+        <!-- <a data-page="profile"></i> Личный кабинет</a> -->
+        <a data-page="planner"> План на неделю</a>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+            </label>
+        </div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск рецептов...">
+        <button id="searchButton"><i class="fas fa-search"></i></button>
+      </div>
+      <button class="burger-menu" id="burgerBtn"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileMenu">
+      <a data-page="home">Главная</a>
+      <a data-page="catalog">Каталог</a>
+      <a data-page="travel">Путешествуй и пробуй</a>
+      <a data-page="about">О нас</a>
+     <!-- <a data-page="profile">Личный кабинет</a> -->
+      <a data-page="planner"> План на неделю</a>
+    </div>
+  </div>
+</header>
+
+<div class="content-wrapper">
+  <div class="white-strip">
+    <main>
+      <!-- ГЛАВНАЯ -->
+    <div id="homePage">
+    <div class="hero">
+        <img class="hero-bg" src="images/фон2.jpg" alt="Атмосфера">
+        <div class="hero-content">
+            <h1>Изысканный вкус & вдохновение</h1>
+            <p>Откройте мир гастрономических впечатлений вместе с нами. Свежие рецепты, авторская кухня и теплота каждой детали.</p>
+        </div>
+    </div>
+    
+    <div class="features">
+        <div class="card"><i class="fas fa-store"></i><h3>Каталог</h3><p>Огромный выбор рецептов</p><button class="card-link catalog-nav-trigger">Посмотреть каталог <i class="fas fa-arrow-right"></i></button></div>
+        <div class="card"><i class="fas fa-heart"></i><h3>О нас</h3><p>История и команда</p><button class="card-link about-nav-trigger">Узнать больше <i class="fas fa-arrow-right"></i></button></div>
+        <div class="card"><i class="fas fa-globe-asia"></i><h3>Путешествуй и пробуй</h3><p>Кулинарные традиции мира</p><button class="card-link travel-nav-trigger">Вдохновиться <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+
+    <!-- Блок "Рецепт дня" - после блоков -->
+    <div class="recipe-of-day" style="margin: 20px auto; max-width: 900px; background: linear-gradient(135deg, #6a1b2a20, #f5c6b020); border-radius: 32px; padding: 24px; text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <div>
+                <h3 style="color: #6a1b2a; margin: 0;">🍽️ Рецепт дня</h3>
+                <p style="margin: 5px 0 0;">Попробуйте что-то новое!</p>
+            </div>
+        </div>
+        <div id="randomRecipeContainer" style="margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <!-- Сюда подгрузится случайный рецепт -->
+        </div>
+    </div>
+</div>
+
+      <!-- СТРАНИЦА КАТАЛОГА -->
+      <div id="catalogPage" class="hidden-page">
+        <div class="catalog-section">
+          <div class="catalog-header">
+            <h2><i class="fas fa-utensils"></i> Каталог рецептов</h2>
+            <p>Выберите категорию, чтобы посмотреть рецепты</p>
+          </div>
+          <div class="categories-grid">
+            <div class="category-card" data-category="salads"><div class="category-icon"></div><h3>Салаты</h3><p>Классические и авторские рецепты</p></div>
+            <div class="category-card" data-category="soups"><div class="category-icon"></div><h3>Супы</h3><p>Согревающие первые блюда</p></div>
+            <div class="category-card" data-category="mains"><div class="category-icon"></div><h3>Горячие блюда</h3><p>Мясо, птица, рыба</p></div>
+            <div class="category-card" data-category="desserts"><div class="category-icon"></div><h3>Десерты</h3><p>Сладости и выпечка</p></div>
+            <div class="category-card" data-category="drinks"><div class="category-icon"></div><h3>Напитки</h3><p>Освежающие и согревающие напитки</p></div>
+            <div class="category-card" data-category="bakery"><div class="category-icon"></div><h3>Выпечка</h3><p>Хлеб, пироги, булочки</p></div>
+            <div class="category-card" data-category="breakfast"><div class="category-icon"></div><h3>Завтраки</h3><p>Энергичное начало дня</p></div>
+            <div class="category-card" data-category="sauces"><div class="category-icon"></div><h3>Соусы и маринады</h3><p>Домашние заправки</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СТРАНИЦЫ СПИСКОВ РЕЦЕПТОВ (все 8 разделов) -->
+      <div id="saladsListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromSalads"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-leaf"></i> Салаты</h2><p>Свежие, сытные и праздничные рецепты на любой вкус</p></div><div class="recipes-grid" id="saladsRecipesGrid"></div></div></div>
+      <div id="soupsListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromSoups"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-mug-hot"></i> Супы</h2><p>Согревающие, наваристые и ароматные первые блюда</p></div><div class="recipes-grid" id="soupsRecipesGrid"></div></div></div>
+      <div id="mainsListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromMains"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-drumstick-bite"></i> Горячие блюда</h2><p>Сытные, ароматные и вкусные рецепты для всей семьи</p></div><div class="recipes-grid" id="mainsRecipesGrid"></div></div></div>
+      <div id="dessertsListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromDesserts"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-cake-candles"></i> Десерты</h2><p>Сладкие удовольствия на любой вкус</p></div><div class="recipes-grid" id="dessertsRecipesGrid"></div></div></div>
+      <div id="drinksListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromDrinks"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-coffee"></i> Напитки</h2><p>Освежающие, тонизирующие и согревающие напитки на любой вкус</p></div><div class="recipes-grid" id="drinksRecipesGrid"></div></div></div>
+      <div id="bakeryListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromBakery"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-bread-slice"></i> Выпечка</h2><p>Ароматная домашняя выпечка на любой вкус</p></div><div class="recipes-grid" id="bakeryRecipesGrid"></div></div></div>
+      <div id="breakfastListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromBreakfast"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-sun"></i> Завтраки</h2><p>Энергичное и вкусное начало дня</p></div><div class="recipes-grid" id="breakfastRecipesGrid"></div></div></div>
+      <div id="saucesListPage" class="hidden-page"><div class="recipes-page"><button class="back-to-catalog" id="backToCatalogFromSauces"><i class="fas fa-arrow-left"></i> Назад к каталогу</button><div class="recipes-header"><h2><i class="fas fa-flask"></i> Соусы и маринады</h2><p>Домашние заправки для любых блюд</p></div><div class="recipes-grid" id="saucesRecipesGrid"></div></div></div>
+
+      <!-- СТРАНИЦЫ ДЕТАЛЬНЫХ РЕЦЕПТОВ -->
+      <div id="saladDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToSaladsList"><i class="fas fa-arrow-left"></i> Назад к списку салатов</button><div id="saladDetailContent"></div></div></div>
+      <div id="soupDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToSoupsList"><i class="fas fa-arrow-left"></i> Назад к списку супов</button><div id="soupDetailContent"></div></div></div>
+      <div id="mainDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToMainsList"><i class="fas fa-arrow-left"></i> Назад к списку горячих блюд</button><div id="mainDetailContent"></div></div></div>
+      <div id="dessertDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToDessertsList"><i class="fas fa-arrow-left"></i> Назад к списку десертов</button><div id="dessertDetailContent"></div></div></div>
+      <div id="drinkDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToDrinksList"><i class="fas fa-arrow-left"></i> Назад к списку напитков</button><div id="drinkDetailContent"></div></div></div>
+      <div id="bakeryDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToBakeryList"><i class="fas fa-arrow-left"></i> Назад к списку выпечки</button><div id="bakeryDetailContent"></div></div></div>
+      <div id="breakfastDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToBreakfastList"><i class="fas fa-arrow-left"></i> Назад к списку завтраков</button><div id="breakfastDetailContent"></div></div></div>
+      <div id="sauceDetailPage" class="hidden-page"><div class="recipe-detail-page"><button class="back-to-list" id="backToSaucesList"><i class="fas fa-arrow-left"></i> Назад к списку соусов</button><div id="sauceDetailContent"></div></div></div>
+
+      <!-- ПУТЕШЕСТВУЙ И ПРОБУЙ -->
+      <div id="travelPage" class="hidden-page">
+        <div class="countries-page">
+          <div class="countries-header" style="text-align:center; padding:32px 0 0 0">
+            <h2 style="color:#6a1b2a; font-size:2.4rem"><i class="fas fa-map-marked-alt" style="animation: pulse 1.5s ease-in-out infinite;"></i> Путешествуй и пробуй</h2>
+            <p style="max-width:800px; margin:20px auto">Выберите страну, чтобы познакомиться с её кулинарными традициями и национальными блюдами</p>
+          </div>
+          <div class="countries-grid" id="countriesGrid">
+            <div class="country-card" data-country="italy"><div class="category-icon"></div><h3>Италия</h3><p>Паста, пицца, ризотто и настоящее джелато</p></div>
+            <div class="country-card" data-country="france"><div class="category-icon"></div><h3>Франция</h3><p>Круассаны, улитки, рататуй и сырная тарелка</p></div>
+            <div class="country-card" data-country="japan"><div class="category-icon"></div><h3>Япония</h3><p>Суши, рамен, мисо и моти</p></div>
+            <div class="country-card" data-country="mexico"><div class="category-icon"></div><h3>Мексика</h3><p>Такос, буррито, гуакамоле и сальса</p></div>
+            <div class="country-card" data-country="greece"><div class="category-icon"></div><h3>Греция</h3><p>Греческий салат, мусака, сувлаки и оливки</p></div>
+            <div class="country-card" data-country="thailand"><div class="category-icon"></div><h3>Таиланд</h3><p>Том ям, пад тай, кокосовое молоко</p></div>
+            <div class="country-card" data-country="india"><div class="category-icon"></div><h3>Индия</h3><p>Карри, самоса, тандури и чай масала</p></div>
+            <div class="country-card" data-country="spain"><div class="category-icon"></div><h3>Испания</h3><p>Паэлья, тапас, хамон и сангрия</p></div>
+            <div class="country-card" data-country="turkey"><div class="category-icon"></div><h3>Турция</h3><p>Кебаб, баклава, рахат-лукум и турецкий чай</p></div>
+            <div class="country-card" data-country="morocco"><div class="category-icon"></div><h3>Марокко</h3><p>Тажин, кускус, мятный чай</p></div>
+            <div class="country-card" data-country="vietnam"><div class="category-icon"></div><h3>Вьетнам</h3><p>Фо бо, нэмы, кафе с яйцом</p></div>
+            <div class="country-card" data-country="georgia"><div class="category-icon"></div><h3>Грузия</h3><p>Хачапури, хинкали, сациви и чача</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СТРАНИЦА ДЕТАЛЕЙ СТРАНЫ -->
+      <div id="countryDetailPage" class="hidden-page">
+        <div class="country-detail-page">
+          <div id="countryDetailContent"></div>
+        </div>
+      </div>
+
+     <!-- О НАС -->
+<div id="aboutPage" class="hidden-page">
+    <div style="padding:48px 32px 20px 32px;text-align:center">
+        <h2 style="color:#6a1b2a"> О компании "СтильВкуса"</h2>
+        <p style="max-width:700px;margin:20px auto">Мы — команда энтузиастов, объединённых любовью к кулинарии. Наша миссия — вернуть радость от приготовления пищи и объединять людей за одним столом.</p>
+        <div style="display:flex;justify-content:center;margin:20px 0">
+            <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A63debbddaffc07fb7c2c05bacb8c023374e85aa733ba87579c8a4b4cf25ea940&amp;width=500&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+        </div>
+        <p><i class="fas fa-map-marker-alt"></i> Кострома, ул. Ивановская, 24А</p>
+    </div>
+    
+    <!-- Блоки Информационные (оба кликабельные) - подняты ближе к карте -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin: 20px auto 40px; max-width: 1200px;">
+        
+        <!-- Блок Команда IT -->
+        <div id="itTeamCard" style="flex: 1; min-width: 280px; background: linear-gradient(135deg, #ffffff, #f5f5f5); border-radius: 25px; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <div style="padding: 30px; text-align: center; color: #333;">
+                <div style="font-size: 60px; margin-bottom: 20px;"></div>
+                <h3 style="font-size: 28px; margin-bottom: 15px; color: #6a1b2a;">Команда IT</h3>
+                <p style="font-size: 16px; line-height: 1.5;">Разработка, поддержка и развитие сайта</p>
+                <div style="margin-top: 20px;">
+                    <span style="display: inline-block; background: #6a1b2a; padding: 8px 20px; border-radius: 30px; font-size: 14px; color: white;">Подробнее →</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Блок Центр разработки -->
+        <div id="devCenterCard" style="flex: 1; min-width: 280px; background: linear-gradient(135deg, #ffffff, #f5f5f5); border-radius: 25px; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <div style="padding: 30px; text-align: center; color: #333;">
+                <div style="font-size: 60px; margin-bottom: 20px;"></div>
+                <h3 style="font-size: 28px; margin-bottom: 15px; color: #6a1b2a;">Центр разработки сайта</h3>
+                <p style="font-size: 16px; line-height: 1.5;">Технологии, инновации и создание новых функций</p>
+                <div style="margin-top: 20px;">
+                    <span style="display: inline-block; background: #6a1b2a; padding: 8px 20px; border-radius: 30px; font-size: 14px; color: white;">Подробнее →</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Страница Команда IT (ОТДЕЛЬНО, вне aboutPage) -->
+<div id="itTeamPage" class="hidden-page" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+    <button id="backToAboutFromIt" style="background: #6a1b2a; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-bottom: 30px; display: inline-flex; align-items: center; gap: 8px;">
+        <i class="fas fa-arrow-left"></i> Назад к О нас
+    </button>
+    
+    <h1 style="text-align: center; color: #6a1b2a; margin-bottom: 40px;"> Наша IT команда</h1>
+    
+    <div style="text-align: center; margin-bottom: 60px;">
+        <img src="images/онас.jpeg" alt="Команда IT" style="width: 100%; max-width: 900px; height: auto; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <p style="margin-top: 15px; color: #888; font-style: italic;">Наша дружная команда профессионалов</p>
+    </div>
+    
+    <h2 style="text-align: center; color: #6a1b2a; margin: 60px 0 30px;"> Подробнее о команде</h2>
+    
+    <!-- Тимлид -->
+    <div style="display: flex; justify-content: center; margin-bottom: 40px;">
+        <div class="timlead-card" style="border-radius: 25px; padding: 20px 25px; max-width: 280px; width: 100%; box-shadow: 0 8px 20px rgba(106,27,42,0.3); text-align: center; ">
+            <img src="images/настя.jpg" alt="Тимлид" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 1px solid ">
+            <h3 style="margin-bottom: 3px; font-size: 20px;">Анастасия Штурмина</h3>
+            <p style="color: #888; margin-bottom: 8px; font-size: 13px;">Team Lead</p>
+            <p style="font-size: 12px; line-height: 1.4;">Отвечает за архитектуру сайта, координацию команды и стратегическое развитие проекта.</p>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.1);">
+                <span style="font-size: 11px;">Руководитель проекта</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Остальные участники -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; max-width: 1100px; margin: 0 auto;">
+        <div class="team-card" style="flex: 1; min-width: 200px; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+            <img src="images/полина.jpg" alt="Программист" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 1px solid ">
+            <h3 style="margin-bottom: 5px; font-size: 18px;">Полина Куликова</h3>
+            <p style="color: #888; margin-bottom: 10px; font-size: 13px;">Программист</p>
+            <p style="font-size: 12px; line-height: 1.4;">Разрабатывает бэкенд-логику, работает с базами данных и API.</p>
+        </div>
+        
+        <div class="team-card" style="flex: 1; min-width: 200px; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+            <img src="images/кристина.jpg" alt="Аналитик" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 1px solid ">
+            <h3 style="margin-bottom: 5px; font-size: 18px;">Кристина Кулипанова</h3>
+            <p style="color: #888; margin-bottom: 10px; font-size: 13px;">Аналитик</p>
+            <p style="font-size: 12px; line-height: 1.4;">Анализирует требования, изучает поведение пользователей и оптимизирует процессы.</p>
+        </div>
+        
+        <div class="team-card" style="flex: 1; min-width: 200px; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+            <img src="images/марина.jpg" alt="Дизайнер" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 1px solid">
+            <h3 style="margin-bottom: 5px; font-size: 18px;">Марина Варнакова</h3>
+            <p style="color: #888; margin-bottom: 10px; font-size: 13px;">UI/UX Дизайнер</p>
+            <p style="font-size: 12px; line-height: 1.4;">Создаёт красивый и удобный интерфейс, разрабатывает дизайн-макеты.</p>
+        </div>
+        
+        <div class="team-card" style="flex: 1; min-width: 200px; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+            <img src="images/маша.jpg" alt="Тестировщик" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 1px solid ">
+            <h3 style="margin-bottom: 5px; font-size: 18px;">Мария Власик</h3>
+            <p style="color: #888; margin-bottom: 10px; font-size: 13px;">QA Тестировщик</p>
+            <p style="font-size: 12px; line-height: 1.4;">Тестирует функционал, находит ошибки и следит за качеством продукта.</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- Страница Центр разработки сайта (ОТДЕЛЬНО, вне aboutPage) -->
+<div id="devCenterPage" class="hidden-page" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+    <button id="backToAboutFromDev" style="background: #6a1b2a; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-bottom: 30px; display: inline-flex; align-items: center; gap: 8px;">
+        <i class="fas fa-arrow-left"></i> Назад к О нас
+    </button>
+    
+    <h1 style="text-align: center; color: #6a1b2a; margin-bottom: 40px;">Центр разработки сайта</h1>
+    
+    <div style="text-align: center; margin-bottom: 60px;">
+        <img src="images/разраб.jpeg" alt="Центр разработки" style="width: 100%; max-width: 900px; height: auto; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <p style="margin-top: 15px; color: #888; font-style: italic;">Наш современный центр разработки</p>
+    </div>
+    
+    <div class="dev-about" style="border-radius: 30px; padding: 40px; margin-bottom: 40px;">
+        <h2 style="color: #6a1b2a; margin-bottom: 20px;"> О центре разработки</h2>
+        <p style="line-height: 1.6; font-size: 16px;">Центр разработки сайта "СтильВкуса" — это место, где рождаются новые идеи и технологии. Наша команда профессионалов ежедневно работает над улучшением функционала, добавлением новых рецептов и созданием лучшего пользовательского опыта.</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
+        <div class="info-card" style="border-radius: 20px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: #6a1b2a; margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> Адрес</h3>
+            <p>г. Кострома, ул. Ивановская, д. 24а<br>Высшая "ИТ школа"</p>
+        </div>
+        <div class="info-card" style="border-radius: 20px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: #6a1b2a; margin-bottom: 15px;"><i class="fas fa-phone"></i> Контакты</h3>
+            <p>StyleVkusa@mail.ru<br>+7 (494) 255-55-55</p>
+        </div>
+        <div class="info-card" style="border-radius: 20px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: #6a1b2a; margin-bottom: 15px;"><i class="fas fa-clock"></i> Режим работы</h3>
+            <p>Пн-Пт: 9:00 - 18:00<br>Сб-Вс: Выходной</p>
+        </div>
+    </div>
+    
+    <h2 style="text-align: center; color: #6a1b2a; margin: 40px 0 25px;">Технологии, которые мы используем</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 40px;">
+        <span class="tech-badge" style="padding: 10px 25px; border-radius: 30px; font-size: 16px;">HTML5/CSS3</span>
+        <span class="tech-badge" style="padding: 10px 25px; border-radius: 30px; font-size: 16px;">JavaScript</span>
+        <span class="tech-badge" style="padding: 10px 25px; border-radius: 30px; font-size: 16px;">React</span>
+        <span class="tech-badge" style="padding: 10px 25px; border-radius: 30px; font-size: 16px;">Git</span>
+        <span class="tech-badge" style="padding: 10px 25px; border-radius: 30px; font-size: 16px;">Figma</span>
+    </div>
+</div>
+      <!-- СТРАНИЦА ЛИЧНОГО КАБИНЕТА 
+       <div id="profilePage" class="hidden-page">
+        <div id="profileContainer" style="max-width:   500px; margin: 40px auto; padding: 0 20px;">
+           Сюда будет загружаться форма входа или профиль 
+          </div> -->
+          <!-- СТРАНИЦА ПЛАНИРОВЩИКА НА НЕДЕЛЮ -->
+<div id="plannerPage" class="hidden-page">
+    <div class="weekly-plan">
+        <div class="plan-header">
+            <h2><i class="fas fa-calendar-week"></i> План питания на неделю</h2>
+            <p>Выберите рецепты для каждого дня, и мы составим список покупок</p>
+        </div>
+        
+        <div class="week-grid" id="weekGrid">
+            <!-- Дни недели будут сгенерированы через JS -->
+        </div>
+        
+        <div class="shopping-list" id="shoppingListContainer">
+            <h3><i class="fas fa-shopping-cart"></i> Список покупок</h3>
+            <div id="shoppingList"></div>
+            <button class="clear-plan-btn" id="clearAllPlanBtn">🗑️ Очистить весь план</button>
+        </div>
+    </div>
+</div>
+
+    </main>
+  </div>
+</div>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-container">
+      <div class="footer-col"><h4>Навигация</h4><ul><li><a data-page="home">Главная</a></li><li><a data-page="catalog">Каталог</a></li><li><a data-page="travel">Путешествуй и пробуй</a></li><li><a data-page="about">О нас</a></li></ul></div>
+      <div class="footer-col"><h4>Контакты</h4><ul><li>StyleVkusa@mail.ru</li><li>+7 (494) 255-55-55</li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 СтильВкуса — Гармония вкуса и стиля.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// Обработчики для блоков "Команда IT" и "Центр разработки"
+document.addEventListener('DOMContentLoaded', function() {
+// Блок Команда IT
+const itCard = document.getElementById('itTeamCard');
+if (itCard) {
+itCard.addEventListener('click', function(e) {
+e.preventDefault();
+showPage('itTeam');
+});
+}
+
+// Блок Центр разработки
+const devCard = document.getElementById('devCenterCard');
+if (devCard) {
+devCard.addEventListener('click', function(e) {
+e.preventDefault();
+showPage('devCenter');
+});
+}
+
+// Кнопки "Назад"
+const backFromIt = document.getElementById('backToAboutFromIt');
+if (backFromIt) {
+backFromIt.addEventListener('click', function(e) {
+e.preventDefault();
+showPage('about');
+});
+}
+
+const backFromDev = document.getElementById('backToAboutFromDev');
+if (backFromDev) {
+backFromDev.addEventListener('click', function(e) {
+e.preventDefault();
+showPage('about');
+});
+}
+});
+</script>
+<script>
+// Данные рецептов (объединяем все списки для поиска)
+
+const allRecipes = [
+...saladsRecipesList.map((recipe, index) => ({
+...recipe,
+id: `salad-${index}`,
+category: 'salads'
+})),
+...soupsList.map((recipe, index) => ({
+...recipe,
+id: `soup-${index}`,
+category: 'soups'
+})),
+...mainsList.map((recipe, index) => ({
+...recipe,
+id: `main-${index}`,
+category: 'mains'
+})),
+...dessertsList.map((recipe, index) => ({
+...recipe,
+id: `dessert-${index}`,
+category: 'desserts'
+})),
+...drinksList.map((recipe, index) => ({
+...recipe,
+id: `drink-${index}`,
+category: 'drinks'
+})),
+...bakeryList.map((recipe, index) => ({
+...recipe,
+id: `bakery-${index}`,
+category: 'bakerys'
+})),
+...breakfastList.map((recipe, index) => ({
+...recipe,
+id: `breakfast-${index}`,
+category: 'breakfasts'
+})),
+...saucesList.map((recipe, index) => ({
+...recipe,
+id: `sauce-${index}`,
+category: 'sauces'
+})),
+];
+
+// Функция поиска и отображения результатов
+function performSearch(query) {
+const resultsContainer = document.getElementById('searchResults');
+resultsContainer.innerHTML = '';
+
+if (!query.trim()) {
+resultsContainer.style.display = 'none';
+return;
+}
+
+const lowerQuery = query.toLowerCase();
+const matches = allRecipes.filter(recipe =>
+recipe.name.toLowerCase().includes(lowerQuery) ||
+recipe.desc.toLowerCase().includes(lowerQuery)
+);
+
+if (matches.length === 0) {
+resultsContainer.innerHTML = '<p>По запросу ничего не найдено.</p>';
+resultsContainer.style.display = 'block';
+return;
+}
+
+matches.forEach(recipe => {
+const recipeElement = document.createElement('div');
+recipeElement.className = 'recipe-item search-result-item';
+recipeElement.innerHTML = `
+<img src="${recipe.img}" alt="${recipe.name}" class="recipe-img">
+<div class="recipe-content">
+<h3><i class="fas ${recipe.icon}"></i> ${recipe.name}</h3>
+<p>${recipe.desc}</p>
+</div>
+`;
+recipeElement.addEventListener('click', () => showRecipeDetail(recipe));
+resultsContainer.appendChild(recipeElement);
+});
+
+resultsContainer.style.display = 'block';
+}
+
+// Показ детальной страницы рецепта
+function showRecipeDetail(recipe) {
+window.location.href = `recipe-details.html?id=${recipe.id}`;
+}
+
+// Инициализация поиска
+document.addEventListener('DOMContentLoaded', () => {
+const searchInput = document.getElementById('searchInput');
+const searchButton = document.getElementById('searchButton');
+
+// Создаём контейнер для результатов поиска
+const resultsContainer = document.createElement('div');
+resultsContainer.id = 'searchResults';
+resultsContainer.style.cssText = `
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: white;
+border: 1px solid #ccc;
+border-radius: 8px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+font-size: 16px;
+z-index: 1001;
+display: none;
+max-height: 400px;
+overflow-y: auto;
+`;
+document.querySelector('.search-box').appendChild(resultsContainer);
+
+// Обработчики событий
+searchInput.addEventListener('input', () => {
+performSearch(searchInput.value);
+});
+
+searchButton.addEventListener('click', () => {
+performSearch(searchInput.value);
+});
+
+// Закрытие результатов при клике вне поля поиска
+document.addEventListener('click', (e) => {
+if (!e.target.closest('.search-box')) {
+document.getElementById('searchResults').style.display = 'none';
+}
+});
+});
+</script>
+</body>
+</html> 
